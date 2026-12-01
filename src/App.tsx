@@ -4,81 +4,82 @@ import { Layout } from './components/layout/Layout';
 import { PageTransition } from './components/layout/PageTransition';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminAuthGate } from './components/admin/AdminAuthGate';
+import { isAdminHost } from './utils/adminHost';
 
 // ── Eager — critical first-paint ──────────────────────────────
 import HomePage from './pages/HomePage';
 
 // ── Public pages (lazy) ───────────────────────────────────────
-const CoursesPage             = lazy(() => import('./pages/courses/CoursesPage'));
-const SearchPage              = lazy(() => import('./pages/SearchPage'));
-const CourseDetailPage        = lazy(() => import('./pages/courses/CourseDetailPage'));
-const CertificationsPage      = lazy(() => import('./pages/CertificationsPage'));
-const MasterProgramsPage      = lazy(() => import('./pages/master-programs/MasterProgramsPage'));
+const CoursesPage = lazy(() => import('./pages/courses/CoursesPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
+const CourseDetailPage = lazy(() => import('./pages/courses/CourseDetailPage'));
+const CertificationsPage = lazy(() => import('./pages/CertificationsPage'));
+const MasterProgramsPage = lazy(() => import('./pages/master-programs/MasterProgramsPage'));
 const MasterProgramDetailPage = lazy(() => import('./pages/master-programs/MasterProgramDetailPage'));
-const CategoryPage            = lazy(() => import('./pages/CategoryPage'));
-const OnlineTrainingPage      = lazy(() => import('./pages/OnlineTrainingPage'));
-const ClassroomTrainingPage   = lazy(() => import('./pages/ClassroomTrainingPage'));
-const OneToOneTrainingPage    = lazy(() => import('./pages/OneToOneTrainingPage'));
-const CareerPage              = lazy(() => import('./pages/career/CareerPage'));
-const JobSupportPage          = lazy(() => import('./pages/career/JobSupportPage'));
-const InterviewPrepPage       = lazy(() => import('./pages/career/InterviewPrepPage'));
-const ResumePrepPage          = lazy(() => import('./pages/career/ResumePrepPage'));
-const MockInterviewPage       = lazy(() => import('./pages/career/MockInterviewPage'));
-const InternshipsPage         = lazy(() => import('./pages/InternshipsPage'));
-const InternshipDetailPage    = lazy(() => import('./pages/internships/InternshipDetailPage'));
-const CorporateTrainingPage   = lazy(() => import('./pages/CorporateTrainingPage'));
-const CollegesPage            = lazy(() => import('./pages/CollegesPage'));
-const AboutPage               = lazy(() => import('./pages/AboutPage'));
-const ContactPage             = lazy(() => import('./pages/ContactPage'));
-const BlogPage                = lazy(() => import('./pages/blog/BlogPage'));
-const BlogDetailPage          = lazy(() => import('./pages/blog/BlogDetailPage'));
-const LocationsPage           = lazy(() => import('./pages/locations/LocationsPage'));
-const LocationDetailPage      = lazy(() => import('./pages/locations/LocationDetailPage'));
-const RegisterPage            = lazy(() => import('./pages/RegisterPage'));
-const PrivacyPolicyPage       = lazy(() => import('./pages/legal/PrivacyPolicyPage'));
-const TermsPage               = lazy(() => import('./pages/legal/TermsPage'));
-const RefundPolicyPage        = lazy(() => import('./pages/legal/RefundPolicyPage'));
-const CookiePolicyPage        = lazy(() => import('./pages/legal/CookiePolicyPage'));
-const NotFoundPage            = lazy(() => import('./pages/NotFoundPage'));
-const PlacementPage           = lazy(() => import('./pages/PlacementPage'));
-const BatchSchedulePage       = lazy(() => import('./pages/BatchSchedulePage'));
-const DemoClassPage           = lazy(() => import('./pages/DemoClassPage'));
-const SkillAssessmentPage     = lazy(() => import('./pages/SkillAssessmentPage'));
-const EventsPage              = lazy(() => import('./pages/EventsPage'));
-const LiveProjectsPage        = lazy(() => import('./pages/LiveProjectsPage'));
-const ReferEarnPage           = lazy(() => import('./pages/ReferEarnPage'));
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const OnlineTrainingPage = lazy(() => import('./pages/OnlineTrainingPage'));
+const ClassroomTrainingPage = lazy(() => import('./pages/ClassroomTrainingPage'));
+const OneToOneTrainingPage = lazy(() => import('./pages/OneToOneTrainingPage'));
+const CareerPage = lazy(() => import('./pages/career/CareerPage'));
+const JobSupportPage = lazy(() => import('./pages/career/JobSupportPage'));
+const InterviewPrepPage = lazy(() => import('./pages/career/InterviewPrepPage'));
+const ResumePrepPage = lazy(() => import('./pages/career/ResumePrepPage'));
+const MockInterviewPage = lazy(() => import('./pages/career/MockInterviewPage'));
+const InternshipsPage = lazy(() => import('./pages/InternshipsPage'));
+const InternshipDetailPage = lazy(() => import('./pages/internships/InternshipDetailPage'));
+const CorporateTrainingPage = lazy(() => import('./pages/CorporateTrainingPage'));
+const CollegesPage = lazy(() => import('./pages/CollegesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const BlogPage = lazy(() => import('./pages/blog/BlogPage'));
+const BlogDetailPage = lazy(() => import('./pages/blog/BlogDetailPage'));
+const LocationsPage = lazy(() => import('./pages/locations/LocationsPage'));
+const LocationDetailPage = lazy(() => import('./pages/locations/LocationDetailPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/legal/PrivacyPolicyPage'));
+const TermsPage = lazy(() => import('./pages/legal/TermsPage'));
+const RefundPolicyPage = lazy(() => import('./pages/legal/RefundPolicyPage'));
+const CookiePolicyPage = lazy(() => import('./pages/legal/CookiePolicyPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const PlacementPage = lazy(() => import('./pages/PlacementPage'));
+const BatchSchedulePage = lazy(() => import('./pages/BatchSchedulePage'));
+const DemoClassPage = lazy(() => import('./pages/DemoClassPage'));
+const SkillAssessmentPage = lazy(() => import('./pages/SkillAssessmentPage'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const LiveProjectsPage = lazy(() => import('./pages/LiveProjectsPage'));
+const ReferEarnPage = lazy(() => import('./pages/ReferEarnPage'));
 
 // ── Auth pages — default exports (lazy) ───────────────────────
-const LoginPage           = lazy(() => import('./pages/auth/LoginPage'));
+const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
 const AccountSecurityPage = lazy(() => import('./pages/auth/AccountSecurityPage'));
 
 // ── Auth pages — named exports: wrap each in a re-export shim ─
 // React.lazy requires { default: Component }
-const VerifyEmailPage    = lazy(() =>
+const VerifyEmailPage = lazy(() =>
   import('./pages/auth/AccountRecoveryPages').then(m => ({ default: m.VerifyEmailPage })),
 );
 const ForgotPasswordPage = lazy(() =>
   import('./pages/auth/AccountRecoveryPages').then(m => ({ default: m.ForgotPasswordPage })),
 );
-const ResetPasswordPage  = lazy(() =>
+const ResetPasswordPage = lazy(() =>
   import('./pages/auth/AccountRecoveryPages').then(m => ({ default: m.ResetPasswordPage })),
 );
 
 // ── Dashboard & certificate (lazy) ────────────────────────────
 const StudentDashboardPage = lazy(() => import('./pages/dashboard/StudentDashboardPage'));
-const CertificateViewPage  = lazy(() => import('./pages/CertificateViewPage'));
+const CertificateViewPage = lazy(() => import('./pages/CertificateViewPage'));
 
 // ── Admin pages (lazy) ────────────────────────────────────────
-const AdminDashboardPage      = lazy(() => import('./pages/admin/AdminDashboardPage'));
-const AdminCoursesPage        = lazy(() => import('./pages/admin/AdminCoursesPage'));
-const AdminEnquiriesPage      = lazy(() => import('./pages/admin/AdminEnquiriesPage'));
-const AdminSettingsPage       = lazy(() => import('./pages/admin/AdminSettingsPage'));
-const AdminGenericPage        = lazy(() => import('./pages/admin/AdminGenericPage'));
-const AdminOperationalPage    = lazy(() => import('./pages/admin/AdminOperationalPage'));
-const AdminContentStudioPage  = lazy(() => import('./pages/admin/AdminContentStudioPage'));
-const AdminNavigationPage     = lazy(() => import('./pages/admin/AdminNavigationPage'));
-const AdminUnavailablePage    = lazy(() => import('./pages/admin/AdminUnavailablePage'));
-const AdminAnnouncementsPage  = lazy(() => import('./pages/admin/AdminAnnouncementsPage'));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
+const AdminCoursesPage = lazy(() => import('./pages/admin/AdminCoursesPage'));
+const AdminEnquiriesPage = lazy(() => import('./pages/admin/AdminEnquiriesPage'));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'));
+const AdminGenericPage = lazy(() => import('./pages/admin/AdminGenericPage'));
+const AdminOperationalPage = lazy(() => import('./pages/admin/AdminOperationalPage'));
+const AdminContentStudioPage = lazy(() => import('./pages/admin/AdminContentStudioPage'));
+const AdminNavigationPage = lazy(() => import('./pages/admin/AdminNavigationPage'));
+const AdminUnavailablePage = lazy(() => import('./pages/admin/AdminUnavailablePage'));
+const AdminAnnouncementsPage = lazy(() => import('./pages/admin/AdminAnnouncementsPage'));
 const AdminUserManagementPage = lazy(() => import('./pages/admin/AdminUserManagementPage'));
 
 // ── Suspense fallback ─────────────────────────────────────────
@@ -98,6 +99,13 @@ function PageLoader() {
 /** Wraps any lazy page in a Suspense boundary with a spinner fallback. */
 function S({ children }: { children: React.ReactNode }) {
   return <Suspense fallback={<PageLoader />}>{children}</Suspense>;
+}
+
+function HomeOrAdminRedirect() {
+  if (isAdminHost()) {
+    return <Navigate to="/admin" replace />;
+  }
+  return <HomePage />;
 }
 
 // ── Payment placeholder pages (tiny — inline is fine) ─────────
@@ -161,80 +169,80 @@ const router = createBrowserRouter([
     path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <HomePage /> },
+      { index: true, element: <HomeOrAdminRedirect /> },
 
       // Courses
-      { path: 'search',        element: <S><SearchPage /></S> },
-      { path: 'courses',       element: <S><CoursesPage /></S> },
+      { path: 'search', element: <S><SearchPage /></S> },
+      { path: 'courses', element: <S><CoursesPage /></S> },
       { path: 'courses/:slug', element: <S><CourseDetailPage /></S> },
       { path: 'categories/:slug', element: <S><CategoryPage /></S> },
 
       // Master programs
-      { path: 'master-programs',       element: <S><MasterProgramsPage /></S> },
+      { path: 'master-programs', element: <S><MasterProgramsPage /></S> },
       { path: 'master-programs/:slug', element: <S><MasterProgramDetailPage /></S> },
 
       // Training modes
-      { path: 'online-training',    element: <S><OnlineTrainingPage /></S> },
-      { path: 'classroom-training',   element: <S><ClassroomTrainingPage /></S> },
+      { path: 'online-training', element: <S><OnlineTrainingPage /></S> },
+      { path: 'classroom-training', element: <S><ClassroomTrainingPage /></S> },
       { path: 'one-to-one-training', element: <S><OneToOneTrainingPage /></S> },
-      { path: 'certifications',     element: <S><CertificationsPage /></S> },
+      { path: 'certifications', element: <S><CertificationsPage /></S> },
 
       // Career
-      { path: 'career',                       element: <S><CareerPage /></S> },
-      { path: 'placement',                    element: <S><CareerPage /></S> },
-      { path: 'career/job-support',           element: <S><JobSupportPage /></S> },
-      { path: 'job-support',                  element: <S><JobSupportPage /></S> },
+      { path: 'career', element: <S><CareerPage /></S> },
+      { path: 'placement', element: <S><CareerPage /></S> },
+      { path: 'career/job-support', element: <S><JobSupportPage /></S> },
+      { path: 'job-support', element: <S><JobSupportPage /></S> },
       { path: 'career/interview-preparation', element: <S><InterviewPrepPage /></S> },
-      { path: 'interview-preparation',        element: <S><InterviewPrepPage /></S> },
-      { path: 'career/resume-preparation',    element: <S><ResumePrepPage /></S> },
-      { path: 'resume-preparation',           element: <S><ResumePrepPage /></S> },
-      { path: 'career/mock-interview',        element: <S><MockInterviewPage /></S> },
-      { path: 'mock-interview',               element: <S><MockInterviewPage /></S> },
+      { path: 'interview-preparation', element: <S><InterviewPrepPage /></S> },
+      { path: 'career/resume-preparation', element: <S><ResumePrepPage /></S> },
+      { path: 'resume-preparation', element: <S><ResumePrepPage /></S> },
+      { path: 'career/mock-interview', element: <S><MockInterviewPage /></S> },
+      { path: 'mock-interview', element: <S><MockInterviewPage /></S> },
 
       // Internships
-      { path: 'internships',       element: <S><InternshipsPage /></S> },
+      { path: 'internships', element: <S><InternshipsPage /></S> },
       { path: 'internships/:slug', element: <S><InternshipDetailPage /></S> },
 
       // Corporate / Colleges
       { path: 'corporate-training', element: <S><CorporateTrainingPage /></S> },
-      { path: 'colleges',           element: <S><CollegesPage /></S> },
-      { path: 'colleges/*',         element: <S><CollegesPage /></S> },
+      { path: 'colleges', element: <S><CollegesPage /></S> },
+      { path: 'colleges/*', element: <S><CollegesPage /></S> },
 
       // Company
-      { path: 'about',    element: <S><AboutPage /></S> },
-      { path: 'contact',  element: <S><ContactPage /></S> },
+      { path: 'about', element: <S><AboutPage /></S> },
+      { path: 'contact', element: <S><ContactPage /></S> },
 
       // Blog
-      { path: 'blog',       element: <S><BlogPage /></S> },
+      { path: 'blog', element: <S><BlogPage /></S> },
       { path: 'blog/:slug', element: <S><BlogDetailPage /></S> },
 
       // Locations
-      { path: 'locations',       element: <S><LocationsPage /></S> },
+      { path: 'locations', element: <S><LocationsPage /></S> },
       { path: 'locations/:slug', element: <S><LocationDetailPage /></S> },
 
       // Auth
       { path: 'register', element: <S><RegisterPage /></S> },
 
       // Payments
-      { path: 'checkout',        element: <CheckoutPage /> },
+      { path: 'checkout', element: <CheckoutPage /> },
       { path: 'payment-success', element: <PaymentSuccessPage /> },
-      { path: 'payment-failed',  element: <PaymentFailedPage /> },
+      { path: 'payment-failed', element: <PaymentFailedPage /> },
 
       // Legal
       { path: 'privacy-policy', element: <S><PrivacyPolicyPage /></S> },
-      { path: 'terms',          element: <S><TermsPage /></S> },
-      { path: 'refund-policy',  element: <S><RefundPolicyPage /></S> },
-      { path: 'cookie-policy',  element: <S><CookiePolicyPage /></S> },
+      { path: 'terms', element: <S><TermsPage /></S> },
+      { path: 'refund-policy', element: <S><RefundPolicyPage /></S> },
+      { path: 'cookie-policy', element: <S><CookiePolicyPage /></S> },
 
       // Feature pages
       { path: 'placement-records', element: <S><PlacementPage /></S> },
-      { path: 'batch-schedule',    element: <S><BatchSchedulePage /></S> },
-      { path: 'demo-class',        element: <S><DemoClassPage /></S> },
-      { path: 'skill-assessment',  element: <S><SkillAssessmentPage /></S> },
-      { path: 'events',            element: <S><EventsPage /></S> },
-      { path: 'live-projects',     element: <S><LiveProjectsPage /></S> },
-      { path: 'projects',          element: <S><LiveProjectsPage /></S> },
-      { path: 'refer-earn',        element: <S><ReferEarnPage /></S> },
+      { path: 'batch-schedule', element: <S><BatchSchedulePage /></S> },
+      { path: 'demo-class', element: <S><DemoClassPage /></S> },
+      { path: 'skill-assessment', element: <S><SkillAssessmentPage /></S> },
+      { path: 'events', element: <S><EventsPage /></S> },
+      { path: 'live-projects', element: <S><LiveProjectsPage /></S> },
+      { path: 'projects', element: <S><LiveProjectsPage /></S> },
+      { path: 'refer-earn', element: <S><ReferEarnPage /></S> },
 
       // 404
       { path: '*', element: <S><NotFoundPage /></S> },
@@ -248,7 +256,9 @@ const router = createBrowserRouter([
   },
   {
     path: '/admin/login',
-    element: <S><PageTransition className="public-site standalone-page"><LoginPage /></PageTransition></S>,
+    element: isAdminHost()
+      ? <S><PageTransition className="public-site standalone-page"><LoginPage /></PageTransition></S>
+      : <Navigate to="/404" replace />,
   },
   {
     path: '/verify-email',
@@ -277,38 +287,38 @@ const router = createBrowserRouter([
     element: <S><PageTransition className="public-site standalone-page"><CertificateViewPage /></PageTransition></S>,
   },
 
-  // ── Admin (dedicated admin layout) ───────────────────────
+  // ── Admin (dedicated admin layout — admin subdomain only) ─
   {
     path: '/admin',
-    element: <AdminAuthGate />,
+    element: isAdminHost() ? <AdminAuthGate /> : <Navigate to="/404" replace />,
     children: [
       {
         element: <AdminLayout />,
         children: [
-          { index: true,                  element: <S><AdminDashboardPage /></S> },
-          { path: 'courses',              element: <S><AdminCoursesPage /></S> },
-          { path: 'categories',           element: <Navigate to="/admin/website/categories" replace /> },
-          { path: 'master-programs',      element: <Navigate to="/admin/website/master-programs" replace /> },
-          { path: 'students',             element: <S><AdminOperationalPage /></S> },
-          { path: 'student-progress',     element: <Navigate to="/admin/students" replace /> },
-          { path: 'attendance',           element: <S><AdminOperationalPage /></S> },
-          { path: 'activity',             element: <S><AdminOperationalPage /></S> },
-          { path: 'studio',               element: <S><AdminContentStudioPage /></S> },
+          { index: true, element: <S><AdminDashboardPage /></S> },
+          { path: 'courses', element: <S><AdminCoursesPage /></S> },
+          { path: 'categories', element: <Navigate to="/admin/website/categories" replace /> },
+          { path: 'master-programs', element: <Navigate to="/admin/website/master-programs" replace /> },
+          { path: 'students', element: <S><AdminOperationalPage /></S> },
+          { path: 'student-progress', element: <Navigate to="/admin/students" replace /> },
+          { path: 'attendance', element: <S><AdminOperationalPage /></S> },
+          { path: 'activity', element: <S><AdminOperationalPage /></S> },
+          { path: 'studio', element: <S><AdminContentStudioPage /></S> },
           { path: 'website/website-menu', element: <S><AdminNavigationPage /></S> },
-          { path: 'website/:section',     element: <S><AdminContentStudioPage /></S> },
-          { path: 'enquiries',            element: <S><AdminEnquiriesPage /></S> },
-          { path: 'internships',          element: <S><AdminOperationalPage /></S> },
-          { path: 'batches',              element: <S><AdminOperationalPage /></S> },
-          { path: 'locations',            element: <Navigate to="/admin/website/locations" replace /> },
-          { path: 'blog',                 element: <Navigate to="/admin/website/blog" replace /> },
-          { path: 'faqs',                 element: <Navigate to="/admin/website/faqs" replace /> },
-          { path: 'testimonials',         element: <Navigate to="/admin/website/testimonials" replace /> },
-          { path: 'certificates',         element: <S><AdminOperationalPage /></S> },
-          { path: 'announcements',        element: <S><AdminAnnouncementsPage /></S> },
-          { path: 'users',                element: <S><AdminUserManagementPage /></S> },
-          { path: 'payments',             element: <S><AdminUnavailablePage /></S> },
-          { path: 'settings',             element: <S><AdminSettingsPage /></S> },
-          { path: 'navigation',           element: <S><AdminNavigationPage /></S> },
+          { path: 'website/:section', element: <S><AdminContentStudioPage /></S> },
+          { path: 'enquiries', element: <S><AdminEnquiriesPage /></S> },
+          { path: 'internships', element: <S><AdminOperationalPage /></S> },
+          { path: 'batches', element: <S><AdminOperationalPage /></S> },
+          { path: 'locations', element: <Navigate to="/admin/website/locations" replace /> },
+          { path: 'blog', element: <Navigate to="/admin/website/blog" replace /> },
+          { path: 'faqs', element: <Navigate to="/admin/website/faqs" replace /> },
+          { path: 'testimonials', element: <Navigate to="/admin/website/testimonials" replace /> },
+          { path: 'certificates', element: <S><AdminOperationalPage /></S> },
+          { path: 'announcements', element: <S><AdminAnnouncementsPage /></S> },
+          { path: 'users', element: <S><AdminUserManagementPage /></S> },
+          { path: 'payments', element: <S><AdminUnavailablePage /></S> },
+          { path: 'settings', element: <S><AdminSettingsPage /></S> },
+          { path: 'navigation', element: <S><AdminNavigationPage /></S> },
           {
             path: '*',
             element: (
