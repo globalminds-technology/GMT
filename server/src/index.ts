@@ -70,6 +70,7 @@ import {
 import { EmailDeliveryConfigurationError, sendAccountEmail } from './email.js';
 
 const app = express();
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(express.json({ limit: '128kb' }));
@@ -318,7 +319,25 @@ function requireCmsPermission(action: 'read' | 'create' | 'update' | 'publish' |
   };
 }
 
+let initPromise: Promise<void> | null = null;
+function ensureInitialized(): Promise<void> {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await initializeDatabase();
+      await synchronizeDateCycle(getDataDatabase());
+    })().catch(error => {
+      initPromise = null;
+      throw error;
+    });
+  }
+  return initPromise;
+}
+
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/api', asyncHandler(async (_req, _res, next) => {
+  await ensureInitialized();
+  next();
+}));
 app.get('/api/system/date-cycle', asyncHandler(async (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.json({
@@ -419,7 +438,7 @@ app.post('/api/enquiries', requireSameOrigin, enquiryLimiter, asyncHandler(async
   const source = typeof body.source === 'string' ? body.source.trim() : 'Website Form';
   const category = typeof body.category === 'string' ? body.category.trim() : 'general';
 
-  const validCategories = ['free-demo','course','master-program','internship','career-placement','job-support','corporate','college','certification','contact','one-to-one','general'];
+  const validCategories = ['free-demo', 'course', 'master-program', 'internship', 'career-placement', 'job-support', 'corporate', 'college', 'certification', 'contact', 'one-to-one', 'general'];
 
   if (name.length < 2 || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     || phone.length < 7 || phone.length > 32 || course.length > 200
@@ -2704,9 +2723,11 @@ app.post('/api/admin/content/:section', requireCmsPermission('create'), asyncHan
   const suppliedSlug = typeof req.body?.slug === 'string' ? req.body.slug : '';
   const slug = suppliedSlug || (section === 'courses' ? slugFromTitle(content?.title) : '');
   if (!validSlug(slug) || !content) {
-    res.status(400).json({ message: !content
-      ? section === 'courses' ? courseContentValidationMessage : contentValidationMessage
-      : 'Slug must be 1–120 lowercase letters, numbers, hyphens, or underscores.' });
+    res.status(400).json({
+      message: !content
+        ? section === 'courses' ? courseContentValidationMessage : contentValidationMessage
+        : 'Slug must be 1–120 lowercase letters, numbers, hyphens, or underscores.'
+    });
     return;
   }
   try {
@@ -2894,8 +2915,8 @@ if (existsSync(clientDistPath)) {
 }
 
 async function start(): Promise<void> {
-  await initializeDatabase();
-  const schedule = await synchronizeDateCycle(getDataDatabase());
+  await ensureInitialized();
+  const schedule = await getDateCycleSchedule(getDataDatabase());
   console.info(
     `[date-cycle] Startup check complete; last success at ${schedule.lastSuccessfulExecution ?? 'none'}, next run at ${schedule.nextScheduledExecution}`,
   );
@@ -2924,7 +2945,11 @@ async function start(): Promise<void> {
   process.once('SIGTERM', shutdown);
 }
 
-start().catch(async error => {
-  console.error('[startup] Authentication service failed to start:', error);
-  process.exitCode = 1;
-});
+if (!process.env.VERCEL) {
+  start().catch(async error => {
+    console.error('[startup] Authentication service failed to start:', error);
+    process.exitCode = 1;
+  });
+}
+
+export default app;
