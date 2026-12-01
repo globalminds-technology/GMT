@@ -2,11 +2,9 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://global-minds-academy.onrender.com/api/$1"
     },
     {
       "source": "/health",
-      "destination": "https://global-minds-academy.onrender.com/health"
     },
     {
       "source": "/(.*)",
