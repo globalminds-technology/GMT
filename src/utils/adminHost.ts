@@ -17,9 +17,9 @@ export function isAdminHost(hostnameOverride?: string): boolean {
     return true;
   }
 
-  const configured = (import.meta.env.VITE_ADMIN_HOSTS ?? '')
+  const configured = String(import.meta.env.VITE_ADMIN_HOSTS ?? '')
     .split(',')
-    .map(item => item.trim().toLowerCase())
+    .map((item: string) => item.trim().toLowerCase())
     .filter(Boolean);
 
   if (configured.length > 0) {
