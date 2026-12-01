@@ -988,6 +988,7 @@ const migrations: Migration[] = [
         )
       `);
     },
+  },
   {
     id: '011_enquiry_category',
     async up(database) {
