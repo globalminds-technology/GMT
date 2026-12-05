@@ -60,7 +60,7 @@ git push origin main
 | `ADMIN_PASSWORD` | Min 14 characters — the password for `admin@local.test` |
 | `SUPER_ADMIN_PASSWORD` | Min 14 characters, **different** from ADMIN_PASSWORD — password for `globalminds@gmail.com` |
 | `RESEND_API_KEY` | Optional — only if you want email verification / password recovery |
-| `EMAIL_FROM` | Optional — e.g. `Global Minds Technologies <accounts@globalmindsacademy.in>` |
+| `EMAIL_FROM` | Optional — e.g. `Global Minds Technologies <accounts@globalmindstechnologies.com>` |
 
 6. Click **Apply**. Render provisions the database and deploys the web service.
    First build takes ~3–5 minutes.

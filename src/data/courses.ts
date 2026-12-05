@@ -2,7 +2,7 @@ import type { Course } from '../types';
 
 // ============================================================
 // Global Minds Technologies — COURSE DATA
-// Sourced from https://globalmindsacademy.in/courses API
+// Sourced from https://globalmindstechnologies.com/courses API
 // ============================================================
 
 const defaultBatches = [

@@ -95,7 +95,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-2.5 text-sm text-surface-700 font-medium">
                   <Mail className="w-4 h-4 text-brand-600 shrink-0" />
-                  <a href="mailto:info@globalmindsacademy.in" className="hover:text-brand-700">info@globalmindsacademy.in</a>
+                  <a href="mailto:info@globalmindstechnologies.com" className="hover:text-brand-700">info@globalmindstechnologies.com</a>
                 </div>
               </div>
             </div>

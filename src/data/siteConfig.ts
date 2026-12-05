@@ -1,6 +1,6 @@
 // ============================================================
 // GLOBAL MINDS TECHNOLOGIES — SITE CONFIGURATION
-// Real data sourced from globalmindsacademy.in
+// Real data sourced from globalmindstechnologies.com
 // ============================================================
 
 export const siteConfig = {
@@ -16,8 +16,8 @@ export const siteConfig = {
 
   // ── Contact ────────────────────────────────────────────────
   email: 'globalminds.learn@gmail.com',
-  supportEmail: 'support@globalmindsacademy.in',
-  admissionsEmail: 'admissions@globalmindsacademy.in',
+  supportEmail: 'support@globalmindstechnologies.com',
+  admissionsEmail: 'admissions@globalmindstechnologies.com',
   phone: '+91 95974 37333',
   phoneAlt: '+91 95974 37333',
   whatsapp: '+919597437333',
@@ -49,15 +49,15 @@ export const siteConfig = {
   },
 
   // ── URLs ───────────────────────────────────────────────────
-  siteUrl: 'https://globalmindsacademy.in',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'https://api.globalmindsacademy.in/v1',
+  siteUrl: 'https://globalmindstechnologies.com',
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'https://api.globalmindstechnologies.com/v1',
 
   // ── SEO Defaults ──────────────────────────────────────────
   seo: {
     defaultTitle: 'Global Minds Technologies | Build Skills. Own the Future.',
     titleTemplate: '%s | Global Minds Technologies',
     defaultDescription: 'Explore AWS / Cloud, Data Analytics, Python, Gen AI / Agent AI, AIDS, AIML, Digital Marketing, Full Stack Development, Cyber Security, Software Testing, and AI Automation Testing at Global Minds Technologies.',
-    defaultOgImage: 'https://globalmindsacademy.in/og-image.png',
+    defaultOgImage: 'https://globalmindstechnologies.com/og-image.png',
     twitterHandle: '@globalmindsacad',
   },
 
