@@ -1,6 +1,6 @@
 import type { Testimonial } from '../types';
 
-// Real student reviews sourced from globalmindsacademy.in (Google Reviews)
+// Real student reviews sourced from globalmindstechnologies.com (Google Reviews)
 export const testimonials: Testimonial[] = [
   {
     id: 't1',

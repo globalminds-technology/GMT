@@ -107,7 +107,7 @@ export default function ClassroomTrainingPage() {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-surface-900 mb-0.5">Email</p>
-                    <a href="mailto:info@globalmindsacademy.in" className="text-sm text-brand-700 font-semibold hover:underline">info@globalmindsacademy.in</a>
+                    <a href="mailto:info@globalmindstechnologies.com" className="text-sm text-brand-700 font-semibold hover:underline">info@globalmindstechnologies.com</a>
                   </div>
                 </div>
 

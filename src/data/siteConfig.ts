@@ -1,6 +1,6 @@
 // ============================================================
 // GLOBAL MINDS TECHNOLOGIES — SITE CONFIGURATION
-// Real data sourced from globalmindsacademy.in
+// Real data sourced from globalmindstechnologies.com
 // ============================================================
 
 export const siteConfig = {
@@ -16,8 +16,8 @@ export const siteConfig = {
 
   // ── Contact ────────────────────────────────────────────────
   email: 'globalminds.learn@gmail.com',
-  supportEmail: 'support@globalmindsacademy.in',
-  admissionsEmail: 'admissions@globalmindsacademy.in',
+  supportEmail: 'support@globalmindstechnologies.com',
+  admissionsEmail: 'admissions@globalmindstechnologies.com',
   phone: '+91 95974 37333',
   phoneAlt: '+91 95974 37333',
   whatsapp: '+919597437333',
@@ -50,7 +50,7 @@ export const siteConfig = {
 
   // ── URLs ───────────────────────────────────────────────────
   siteUrl: 'https://globalmindstechnologies.com',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'https://api.globalmindsacademy.in/v1',
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'https://api.globalmindstechnologies.com/v1',
 
   // ── SEO Defaults ──────────────────────────────────────────
   seo: {
