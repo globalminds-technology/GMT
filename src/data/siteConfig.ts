@@ -15,7 +15,7 @@ export const siteConfig = {
   foundedYear: 2018,
 
   // ── Contact ────────────────────────────────────────────────
-  email: 'globalminds.learn@gmail.com',
+  email: 'connect@globalmindstechnology.com',
   supportEmail: 'support@globalmindstechnologies.com',
   admissionsEmail: 'admissions@globalmindstechnologies.com',
   phone: '+91 95974 37333',
