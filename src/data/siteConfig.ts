@@ -11,7 +11,7 @@ export const siteConfig = {
   subTagline: 'AWS / Cloud, Data Analytics, Python, Gen AI / Agent AI, AIDS, AIML, Digital Marketing, Full Stack Development, Cyber Security, Software Testing, and AI Automation Testing.',
   logoText: 'Global Minds Technologies',
   logoUrl: '/global-minds-logo.png',
-  faviconUrl: '/global-minds-logo.png',
+  faviconUrl: '/favicon-48x48.png',
   foundedYear: 2018,
 
   // ── Contact ────────────────────────────────────────────────
@@ -49,7 +49,7 @@ export const siteConfig = {
   },
 
   // ── URLs ───────────────────────────────────────────────────
-  siteUrl: 'https://globalmindsacademy.in',
+  siteUrl: 'https://globalmindstechnologies.com',
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'https://api.globalmindsacademy.in/v1',
 
   // ── SEO Defaults ──────────────────────────────────────────
@@ -57,7 +57,7 @@ export const siteConfig = {
     defaultTitle: 'Global Minds Technologies | Build Skills. Own the Future.',
     titleTemplate: '%s | Global Minds Technologies',
     defaultDescription: 'Explore AWS / Cloud, Data Analytics, Python, Gen AI / Agent AI, AIDS, AIML, Digital Marketing, Full Stack Development, Cyber Security, Software Testing, and AI Automation Testing at Global Minds Technologies.',
-    defaultOgImage: 'https://globalmindsacademy.in/og-image.png',
+    defaultOgImage: 'https://globalmindstechnologies.com/og-image.png',
     twitterHandle: '@globalmindsacad',
   },
 
